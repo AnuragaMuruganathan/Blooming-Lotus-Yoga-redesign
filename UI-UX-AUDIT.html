@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI/UX Audit — Blooming Lotus Yoga</title>
+<style>
+  :root {
+    --bg: #fbf8f2; --surface: #ffffff; --ink: #2e2a25; --soft: #5e574e; --line: #e8dfd1;
+    --amber: #fcaf44; --amber-ink: #985800; --jungle: #1e2a22;
+    --fixed: #2f6b3f; --fixed-bg: #e3f0e6; --open: #9a4a00; --open-bg: #fdebd3;
+    --high: #a61b1b; --high-bg: #fbe3e3; --med: #8a5a00; --med-bg: #fbf0d6; --low: #4d5a66; --low-bg: #e9edf1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161c18; --surface: #1e2622; --ink: #ece6dc; --soft: #b3aa9d; --line: #33403a;
+      --amber-ink: #fcaf44; --jungle: #0f1411;
+      --fixed: #8fd1a0; --fixed-bg: #1f3a28; --open: #f5b46a; --open-bg: #3d2a12;
+      --high: #f19a9a; --high-bg: #431c1c; --med: #f0cc7a; --med-bg: #3b2f12; --low: #b7c3cf; --low-bg: #26303a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  header.top { background: var(--jungle); color: #fbf8f2; padding: 40px 0 32px; margin-bottom: 28px; }
+  header.top h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em; }
+  header.top p { margin: 4px 0; color: rgb(251 248 242 / 0.78); max-width: 72ch; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 5px; margin: 24px 0 0; }
+  .stat { background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 14px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 1.7rem; line-height: 1.1; color: var(--amber); }
+  .stat span { font-size: 0.85rem; color: rgb(251 248 242 / 0.75); }
+  h2 { font-size: 1.45rem; margin: 40px 0 6px; letter-spacing: -0.01em; }
+  h2 + p.sub { margin: 0 0 14px; color: var(--soft); }
+  .brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 5px; }
+  .brief div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .brief b { display: block; margin-bottom: 2px; }
+  .brief span { color: var(--soft); font-size: 0.93rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+  th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); background: var(--bg); position: sticky; top: 0; }
+  tr:last-child td { border-bottom: 0; }
+  td.id { color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.where { color: var(--soft); font-size: 0.85rem; }
+  code { font: 0.85em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .fixed { color: var(--fixed); background: var(--fixed-bg); }
+  .open { color: var(--open); background: var(--open-bg); }
+  .high { color: var(--high); background: var(--high-bg); }
+  .med { color: var(--med); background: var(--med-bg); }
+  .low { color: var(--low); background: var(--low-bg); }
+  .fix { display: block; margin-top: 4px; color: var(--soft); font-size: 0.88rem; }
+  .fix::before { content: "→ "; color: var(--amber-ink); font-weight: 700; }
+  footer { margin-top: 40px; color: var(--soft); font-size: 0.85rem; }
+  ul.plain { margin: 0; padding-left: 18px; }
+  ul.plain li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding-bottom:0">
+    <h1>UI/UX Audit — Blooming Lotus Yoga</h1>
+    <p>Full audit of the Next.js redesign: Home, Yoga Teacher Training, Yoga Retreats, Meditation Retreats and Contact, rendered at desktop (1440×900) and mobile (390×844).</p>
+    <p>Method: Vercel Web Interface Guidelines, the ui-ux-pro-max checklist, a code review of every component, and screenshots of every page. 23 October 2026.</p>
+    <div class="stats">
+      <div class="stat"><b>41</b><span>issues found</span></div>
+      <div class="stat"><b>36</b><span>fixed in code</span></div>
+      <div class="stat"><b>5</b><span>left open (need new photos or a font licence)</span></div>
+      <div class="stat"><b>7.1 → 3.9 MB</b><span><code style="background:none;border:0;color:inherit">/public</code> size before Vercel deploy</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>Brief rules applied</h2>
+  <p class="sub">Rules from the request, applied across the whole site.</p>
+  <div class="brief">
+    <div><b>No play / pause buttons</b><span>None added. The testimonial slideshow pauses on hover and keyboard focus, and visitors move it with a swipe or the arrow keys. No visible control is needed.</span></div>
+    <div><b>No numbers on slideshows</b><span>Removed the “01 / 05” counter from the testimonial slideshow on all four pages that use it.</span></div>
+    <div><b>Gaps ≤ 5px</b><span>Every gap between neighbouring cards, tiles, image tiles and chips now uses one token: <code>--spacing-tile: 5px</code> (<code>gap-tile</code>). Padding inside sections and cards is unchanged.</span></div>
+    <div><b>Small Vercel footprint</b><span>Moved unused media out of <code>/public</code>, recompressed images, and reduced the number of optimised-image variants Vercel generates and caches.</span></div>
+  </div>
+
+  <h2>Alignment</h2>
+  <p class="sub">Edges and baselines that didn’t line up.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">A1</td><td>Header bar was wider than the content grid (1320px vs 1200px of content). The logo, nav and the “Message Us” button sat about 28px outside the headings below them on every desktop page.<span class="fix">Header now uses the page container, so the bar’s edges sit on the content edges.</span></td><td class="where"><code>layout/Header.tsx</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">A2</td><td>“Private &amp; Shared Villas”: caption panels had different heights, so the “Pool &amp; Gardens” title sat lower than the other two.<span class="fix">Panels share a minimum height and the titles line up.</span></td><td class="where">Yoga Retreats · <code>RetreatSections.tsx</code></td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">A3</td><td>“Your Teachers” on phones: a <code>flex-1</code> class overrode the swipe-rail width, squeezing all three teacher cards into one screen (about 90px each). Names and roles wrapped onto 3–4 lines.<span class="fix">Full-width swipe cards on phones; the column layout from tablet up is unchanged.</span></td><td class="where">Teacher Training · <code>YttSections.tsx</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">A4</td><td>Contact page, Hong Kong office: “Two” from “Lee Garden Two” wraps onto a line of its own in the two-column dark card.<span class="fix">Address split into four short lines; nothing wraps alone.</span></td><td class="where">Contact</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">A5</td><td>Retreat cards: the chip “3 nights · Starts Sundays &amp; Wednesdays” wraps onto two lines over the photo on desktop. Shorten it to “3 nights · Sun &amp; Wed”.<span class="fix">Chip now reads “3 nights · Starts Sun &amp; Wed” and can’t wrap.</span></td><td class="where">Yoga Retreats</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Spacing</h2>
+  <p class="sub">Inconsistent gaps and dead whitespace.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">S1</td><td>Gaps between cards and tiles varied from 12px to 32px (<code>gap-3</code>, <code>gap-4</code>, <code>gap-6</code>, <code>gap-8</code>, rail 12px), with no single rhythm.<span class="fix">One 5px token for every card and tile gap: At a Glance, Choose Your Path, Credentials, Location, Online/Giving, Testimonials, Contact, Dates, Pricing, Curriculum, Teachers, Rooms, Films, Retreat cards, Workshops, Villas, Meditation formats, Practices, Commitment, plus the mobile swipe rails.</span></td><td class="where">Sitewide · <code>globals.css</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">S2</td><td>Doubled whitespace (about 144px) where two light sections meet: Testimonials → FAQ on Teacher Training and Retreats, and Commitment → Testimonials on Meditation. Both sections added their full padding.<span class="fix">New <code>.section-light + .section-light</code> rule: back-to-back light sections share one gap.</span></td><td class="where">3 pages</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">S3</td><td>Testimonial quote card had a 420px minimum height with the quote pinned to the top. Short quotes left a large empty dark block.<span class="fix">The quote is vertically centred and the card is shorter (340px minimum).</span></td><td class="where">All testimonial blocks</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">S4</td><td>Classes &amp; Workshops: eight tiles each hold only an icon and one or two words, so about 70% of every tile is empty. Next to the dense tiles elsewhere it reads as unfinished. Add a one-line description, or use fewer, larger tiles.<span class="fix">Each workshop tile now has a short description line, so the tiles read as complete.</span></td><td class="where">Yoga Retreats</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Congested design</h2>
+  <p class="sub">Places where too much is packed into too little room.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">C1</td><td>“A Decade of Heart-Based Yoga” stats: four columns on a 390px phone, with 12px labels wrapping onto 3 lines (“Years / teaching in / Ubud”).<span class="fix">2×2 grid on phones, four columns from tablet up.</span></td><td class="where">Home · <code>Welcome.tsx</code></td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">C2</td><td>“Included” list: two narrow columns on phones, with items such as “Airport pickup from DPS” wrapping onto 3 lines beside the tick icons.<span class="fix">Single column on phones.</span></td><td class="where">Teacher Training · Pricing</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">C3</td><td>Mobile home hero: the glass card and the badge strip fill about 95% of the first screen, and the pillar labels wrap onto 3 lines (“Deepen / Your / Practice”). Drop the pillar row on phones, or show it as a single line of text.<span class="fix">The pillar row is hidden on phones, so the hero card is shorter and the photo shows around it.</span></td><td class="where">Home hero</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">C4</td><td>“Choose Your Path” cards: the glass text panel covers about 55% of each photo, leaving a thin strip of image above it. Shorten the copy (drop the description line) or make the panel smaller.<span class="fix">The arrow moved beside the title and the separate CTA row is gone, so the panel is about a third shorter.</span></td><td class="where">Home · <code>Programs.tsx</code></td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">C5</td><td>Mobile “Your Teachers” photo: on a phone, the “Sri Vidya Lineage” caption panel covers the three teachers.<span class="fix">On phones the caption sits at the top of a taller card, and the teachers show beneath it.</span></td><td class="where">Teacher Training</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Unsuitable or duplicated images</h2>
+  <p class="sub">Photos that don’t match their section, repeat on the same page, or are too low-resolution for where they’re shown.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">I1</td><td>Teacher Training hero showed two women chatting at the edge of a pool, with nothing that says yoga or training.<span class="fix">Now two students meditating in the garden (<code>yoga-teacher-training-bali-5.jpg</code>).</span></td><td class="where">Teacher Training hero</td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I2</td><td>“Your Teachers” showed a temple statue in a garden, with no teachers in it. The source is also only 640px wide, so it looked soft at about 700px.<span class="fix">Now three teachers practising together (1920px).</span></td><td class="where">Teacher Training</td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I3</td><td>The same photo appeared twice on one page: <code>graduate.jpg</code> in the Curriculum and in Testimonials.<span class="fix">Testimonials now shows a graduate being interviewed (<code>vinyasa-ytt.jpg</code>).</span></td><td class="where">Teacher Training</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I4</td><td>Same photo twice: <code>ubud-meditation-retreat.jpg</code> in the “Learn to Meditate” card and the Commitment banner. In the banner, a 782px source was stretched to about 850px.<span class="fix">The banner now uses a 1920px photo of garden meditation.</span></td><td class="where">Meditation</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I5</td><td>Same photo twice: <code>ytt-courses-ubud.jpg</code> in the Silent Retreat card and the closing CTA.<span class="fix">The CTA now shows the lamp-lighting ceremony.</span></td><td class="where">Meditation</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I6</td><td>Same photo twice: <code>bali-yoga-retreat-5.jpg</code> in the 7-Day card and the FAQ card.<span class="fix">The FAQ uses its default garden-meditation image.</span></td><td class="where">Yoga Retreats</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I7</td><td>“Shared Villas” card: a 640×420 bed close-up was stretched into a tall portrait card and looked blurry.<span class="fix">Now a 1920px shared room with a garden view.</span></td><td class="where">Yoga Retreats</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I8</td><td>Daily schedule panel: a landscape photo cropped into a tall column.<span class="fix">Now a portrait photo of two teachers in a balancing pose, which fills the column without heavy cropping.</span></td><td class="where">Teacher Training</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I9</td><td>Testimonial photo alt text was hard-coded as “A student smiling in the Bali jungle” on every page, even where the photo shows something else.<span class="fix">Marked decorative (<code>alt=""</code>), since the photo adds atmosphere, not information.</span></td><td class="where"><code>Testimonials.tsx</code></td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I10</td><td>Resort exterior <code>yoga-resort-ubud.jpg</code> is the Home hero, the Contact hero and the Retreats CTA. The pool aerial <code>bali-bliss-retreats.jpg</code> is the Retreats hero, the “Pool &amp; Gardens” card and a Home Location tile. Fixing these needs new photography.<span class="fix">Partly fixed: the Retreats hero is now the river-meditation photo (so it no longer repeats the “Pool &amp; Gardens” card), and the Contact hero is now the family villa. The Retreats CTA still reuses the Home hero photo.</span></td><td class="where">Home, Contact, Retreats</td><td><span class="pill med">Medium</span></td><td><span class="pill open">Partly fixed</span></td></tr>
+      <tr><td class="id">I11</td><td>Low-resolution sources still shown large: <code>accommodations.jpg</code>, <code>accommodation-options.jpg</code> and <code>ytt-overseas.jpg</code> are 640px, and <code>ubud-meditation-retreat.jpg</code> is 782px. They look soft on high-density screens. Replace them with ≥1600px originals.<span class="fix">Still open: at normal screen density these show at roughly their native size. They will only look sharp on high-density screens with larger originals.</span></td><td class="where">Location tiles, room tours, FAQ card</td><td><span class="pill med">Medium</span></td><td><span class="pill open">Open</span></td></tr>
+      <tr><td class="id">I12</td><td>YouTube posters use <code>hqdefault</code> (480×360, 4:3 with black bars), upscaled to about 700px in “Experience Oneness”, so they look soft. The first graduate film has baked-in “Feel the Shakti” text that clashes with the caption. Use custom poster images.<span class="fix">Partly fixed: posters now load YouTube’s 1280px 16:9 image, falling back to the old one when a video has none. The baked-in “Feel the Shakti” text comes from the video’s own thumbnail.</span></td><td class="where">Home film, Teacher Training films</td><td><span class="pill med">Medium</span></td><td><span class="pill open">Partly fixed</span></td></tr>
+      <tr><td class="id">I13</td><td>“As Featured On” logos are 270×94 JPEGs of 3KB each, shown in greyscale at 70% opacity. They look washed out, and “Namaste Yoga” can’t be read. They need SVG or high-resolution logos.<span class="fix">Partly fixed: the greyscale and 70% opacity are removed, so the logos are readable. The source files are still tiny JPEGs.</span></td><td class="where">Home · Credentials</td><td><span class="pill med">Medium</span></td><td><span class="pill open">Partly fixed</span></td></tr>
+      <tr><td class="id">I14</td><td>At a Glance feature tile: on phones, the large “225 hrs” figure sits across the student’s face. Adjust <code>object-position</code> or use a different crop.<span class="fix">The phone tile is taller (320px), so the faces sit above the “225 hrs” block.</span></td><td class="where">Home · Glance</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">I15</td><td>Home “Yoga Teacher Training” card photo: the teachers are bent forward and their heads are cut off at the top edge.<span class="fix">The card now shows a smiling graduate whose face sits above the caption panel.</span></td><td class="where">Home · Choose Your Path</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Design &amp; interaction</h2>
+  <p class="sub">Slideshow behaviour, navigation and visual details.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">D1</td><td>The testimonial slideshow showed a slide counter (“01 / 05”).<span class="fix">Removed, as the brief asked.</span></td><td class="where">All testimonial blocks</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">D2</td><td>The footer column titled “Programs” listed Home and Contact, which aren’t programs.<span class="fix">Renamed to “Explore”.</span></td><td class="where">Footer</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">D3</td><td>The testimonials auto-rotate every 7 seconds. Without a pause button (excluded by the brief), touch users can’t stop it, which falls short of WCAG 2.2.2 (Pause, Stop, Hide). Mouse and keyboard users can pause by hovering or focusing. A compliant option with no button: stop auto-rotating on touch devices and let visitors swipe through the quotes.<span class="fix">A swipe (touch) or the arrow keys (keyboard focus) move between quotes, and auto-rotation stops for good after the first one. Still no buttons and no numbers. Screen readers hear the new quote once the visitor takes control.</span></td><td class="where"><code>Testimonials.tsx</code></td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">D4</td><td>The gold line-art lotus flourishes stick out of the hero card’s bottom corners at widths of 1280px and above. At a glance they read as rendering artefacts. Remove them, or move them fully inside the card.<span class="fix">Flourishes removed.</span></td><td class="where">Home hero</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">D5</td><td>The contact form’s topic dropdown pre-selects “Yoga Retreats”, so enquiries default to the wrong topic when visitors skip it. Add a neutral first option (“Choose a topic”).<span class="fix">First option is now “Choose a topic (optional)”; an unset topic is sent as “General enquiry”.</span></td><td class="where">Contact form</td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Accessibility</h2>
+  <p class="sub">Checked against the Vercel Web Interface Guidelines and WCAG 2.2.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">X1</td><td>Text below 13px: the hero rating labels (Google, TripAdvisor), the uppercase fact labels in page heroes, the pricing badge “Villa upgrade for first 3 bookings” and the mobile stat labels, all at 12px. Raise them to at least 13px.<span class="fix">All of these are now 13px or larger. A sitewide check found no text under 13px.</span></td><td class="where">Heroes, Pricing, Welcome</td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">X2</td><td>Footer contact links (address, WhatsApp, phone, Messenger) are only 27px tall, and the header “Contact” link is 40px. The minimum touch target is 44px.<span class="fix">Header links, the logo, and all footer links (including Contact, Privacy and Terms) now have 44px tap areas.</span></td><td class="where"><code>Footer.tsx</code>, <code>Header.tsx</code></td><td><span class="pill med">Medium</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">X3</td><td>Passes: skip link, visible focus ring, labelled icon buttons, accordion <code>aria-expanded</code>/<code>aria-controls</code>, inline form errors with focus on the first error, reduced-motion support for parallax, reveals, counters and smooth scroll, a dialog role and Escape key on the mobile menu, and sensible heading order on every page.</td><td class="where">Sitewide</td><td><span class="pill low">Info</span></td><td><span class="pill fixed">Pass</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Performance &amp; Vercel storage</h2>
+  <p class="sub">Getting the deploy small: what ships, and what Vercel generates and caches.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">P1</td><td>13 unused files (3.2 MB) were deployed from <code>/public</code>, including <code>hero.mp4</code> (1.7 MB), <code>ytt-unfiltered.png</code> (774 KB), three card PNGs, two texture JPEGs, the “school of the year” badge and four orphaned photos.<span class="fix">Moved to <code>.asset-archive/unused/</code>, which git and Vercel both ignore. Nothing was deleted. Also removed them from <code>scripts/fetch-assets.mjs</code> so they aren’t downloaded again.</span></td><td class="where"><code>/public</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">P2</td><td>The home hero downloaded the same 1920px photo twice: the second copy only provided the blurred edges. Its <code>quality={40}</code> isn’t in the allowed <code>qualities</code> list, so it was served at quality 70 anyway, on the path to Largest Contentful Paint.<span class="fix">Replaced the second copy with a CSS <code>backdrop-blur</code> overlay. Same look, one fewer image request.</span></td><td class="where"><code>home/Hero.tsx</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">P3</td><td>Image optimiser settings: AVIF and WebP together doubled every cached variant, and 8 device widths up to 3840px created very large variants nobody needs.<span class="fix">WebP only, 5 widths capped at 1920px, 4 small sizes, and a 31-day cache TTL. Far fewer transformations and cache entries on Vercel.</span></td><td class="where"><code>next.config.ts</code></td><td><span class="pill high">High</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">P4</td><td>Two 2560px source photos and several JPEGs that weren’t progressive.<span class="fix">Resized to a 1920px maximum and re-encoded as progressive JPEGs (the originals are in <code>.asset-archive/originals/</code>). Most sources were already well compressed, so this saved about 90 KB.</span></td><td class="where"><code>/public/images</code></td><td><span class="pill low">Low</span></td><td><span class="pill fixed">Fixed</span></td></tr>
+      <tr><td class="id">P5</td><td>Sansation ships as four TTF files (about 78 KB each). WOFF2 would be roughly 45% smaller, but the font licence forbids distributing modified font files, so converting them needs the author’s permission. Keep as is unless permission is granted.<span class="fix">Partly fixed: nothing on the site uses the italic, so that file is no longer loaded or deployed (moved to <code>.asset-archive/unused/fonts</code>). WOFF2 conversion still needs the author’s permission.</span></td><td class="where"><code>src/fonts</code></td><td><span class="pill low">Low</span></td><td><span class="pill open">Partly fixed</span></td></tr>
+      <tr><td class="id">P6</td><td>Room-tour videos stream from S3 and only load on hover or tap, and the YouTube embeds load only on click. Neither adds anything to the Vercel deploy.</td><td class="where">Rooms, Films</td><td><span class="pill low">Info</span></td><td><span class="pill fixed">Pass</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Files changed</h2>
+  <ul class="plain">
+    <li><code>src/app/globals.css</code>: the <code>--spacing-tile</code> 5px token, the 5px swipe-rail gap and the <code>.section-light</code> gap collapse.</li>
+    <li><code>next.config.ts</code>: image formats, widths and cache TTL.</li>
+    <li><code>src/components/layout/Header.tsx</code>, <code>Footer.tsx</code>: header alignment and the “Explore” column title.</li>
+    <li><code>src/components/blocks/Testimonials.tsx</code>, <code>FaqSection.tsx</code>: counter removed, dead space removed, alt text, 5px gaps.</li>
+    <li><code>src/components/home/*</code>, <code>ytt/YttSections.tsx</code>, <code>retreats/RetreatSections.tsx</code>, <code>meditation/MeditationSections.tsx</code>, <code>src/app/contact/page.tsx</code>: 5px gaps, mobile layout fixes, image swaps.</li>
+    <li><code>src/app/yoga-teacher-training</code>, <code>yoga-retreats</code>, <code>meditation-retreats</code> pages and <code>src/content/programs.ts</code>: image swaps.</li>
+    <li>Round two: <code>Testimonials.tsx</code> (swipe and arrow-key control), <code>LiteYouTube.tsx</code> (1280px posters), <code>Hero.tsx</code>, <code>Programs.tsx</code>, <code>Glance.tsx</code>, <code>PageHero.tsx</code>, <code>Logo.tsx</code>, <code>ContactForm.tsx</code>, <code>src/app/fonts.ts</code>, <code>src/content/site.ts</code>, <code>src/content/programs.ts</code>.</li>
+    <li><code>.gitignore</code>, new <code>.vercelignore</code>, <code>scripts/fetch-assets.mjs</code>, <code>README.md</code>: asset archive excluded and the fetch list pruned.</li>
+  </ul>
+
+  <footer>Updated after a second round of fixes. Verified with TypeScript (no errors), ESLint (clean) and screenshots of all five pages at 1440px and 390px before and after the fixes.</footer>
+</main>
+</body>
+</html>
